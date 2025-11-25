@@ -8,6 +8,7 @@ import javax.swing.*;
 import java.awt.*;
 
 import static java.lang.Math.abs;
+import static java.lang.Math.round;
 
 public class WardPanel  extends JPanel {
     public EnvironmentalSystem currEnv;
@@ -28,6 +29,9 @@ public class WardPanel  extends JPanel {
         this.currTemp = tempFeed.getTemperature(wardID);
         this.wardName = wardName;
 
+        currTemp = currTemp*10;
+        currTemp = round(currTemp);
+        currTemp = currTemp/10;
 
         if (currEnv.isHeatingOn(wardID)){
             heatingStatus = "ON";
@@ -39,7 +43,7 @@ public class WardPanel  extends JPanel {
         dispStr = "<html>Ward name is:" + wardName;
         dispStr += "<br>Current temperature is:" + currTemp;
         dispStr += "<br> Ideal temperature is:" + idealTemp;
-        dispStr += "<br> Humidifier Status is:" + heatingStatus + "</html>";
+        dispStr += "<br> Heating Status is:" + heatingStatus + "</html>";
 
         textLabel = new JLabel("Heating info");
         textLabel.setText(dispStr);
